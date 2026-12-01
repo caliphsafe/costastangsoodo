@@ -28,7 +28,7 @@ const lightbox = $('#lightbox');
 document.querySelectorAll('.gallery-item').forEach(button => button.addEventListener('click', () => { $('#lightboxImage').src = button.dataset.image; $('#lightboxImage').alt = button.querySelector('img').alt; $('#lightboxCaption').textContent = button.dataset.caption; lightbox.showModal(); }));
 $('#closeLightbox').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (e) => { if(e.target===lightbox) lightbox.close(); });
-const INQUIRY_URL = 'https://formsubmit.co/ajax/jcostakarate@gmail.com';
+const INQUIRY_URL = 'https://formsubmit.co/ajax/jcostakarate@aol.com';
 const inquiryForm = $('#inquiryForm');
 const submitButton = inquiryForm.querySelector('button[type="submit"]');
 const submitText = $('#submitText');
