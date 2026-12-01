@@ -9,11 +9,16 @@ A complete static HTML/CSS/JavaScript website for deployment to Vercel or GitHub
 
 ## Inquiry setup
 
-The contact form submits directly online from mobile and desktop using FormSubmit AJAX, matching the Carlos Vinyl Siding approach. Recipient: jcostakarate@gmail.com. No text message, mailto, or prepared-message step.
+The source-of-truth destination is the form `action` attribute in `index.html`:
+`https://formsubmit.co/jcostakarate@aol.com`.
 
-FormSubmit may require the owner to confirm a first-time activation email at jcostakarate@gmail.com before it will deliver inquiries. After activation, send a test inquiry and check inbox and spam folders. A successful form response means the provider accepted the submission; it is not proof of inbox delivery.
+The website uses FormSubmit AJAX when JavaScript is available and a standard HTML POST fallback when it is disabled. Every input includes a `name` attribute, so the native fallback can deliver a complete inquiry.
 
-Visitors provide a required contact email and optional phone number. Form fields are retained if a submission fails. The existing call link remains available independently.
+**Activation is a separate step controlled by FormSubmit and the AOL mailbox owner.** Changing the destination email requires confirming the new address with the "Activate Form" link sent by FormSubmit. A test submission is intended to trigger that email. FormSubmit says it retains submissions for up to 30 days while awaiting confirmation. Search the AOL inbox and Spam folders for the activation email, then click its link. If nothing arrives after resubmitting, contact [FormSubmit support](https://formsubmit.co/support); code changes cannot override AOL mail filtering or activate the mailbox on behalf of its owner.
+
+The site's AJAX handler now explicitly detects FormSubmit's activation-required response instead of misleadingly saying an inquiry was delivered. A provider success response is acceptance, **not proof of inbox delivery**. After the mailbox owner activates, test with real inbox access. A phone link is available if email delivery is not ready.
+
+No `config.js`, `mailto`, SMS or separately configured recipient is used.
 
 ## Photographs
 All 11 uploaded photographs have been embedded as optimized JPEGs in `assets/` and used throughout the hero, Master John Costa feature, programs, banners, and gallery. The Master John Costa profile section now uses `instructor-leadership.jpg`. A photo lightbox supports desktop and mobile.
