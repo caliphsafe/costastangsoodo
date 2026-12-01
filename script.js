@@ -28,8 +28,10 @@ const lightbox = $('#lightbox');
 document.querySelectorAll('.gallery-item').forEach(button => button.addEventListener('click', () => { $('#lightboxImage').src = button.dataset.image; $('#lightboxImage').alt = button.querySelector('img').alt; $('#lightboxCaption').textContent = button.dataset.caption; lightbox.showModal(); }));
 $('#closeLightbox').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (e) => { if(e.target===lightbox) lightbox.close(); });
-const INQUIRY_URL = 'https://formsubmit.co/ajax/jcostakarate@aol.com';
+// The form action in index.html is the single source of truth for its recipient.
+// Keep AJAX for normal visitors; the native POST action remains available without JavaScript.
 const inquiryForm = $('#inquiryForm');
+const INQUIRY_URL = inquiryForm.action.replace(/^https:\/\/formsubmit\.co\//, 'https://formsubmit.co/ajax/');
 const submitButton = inquiryForm.querySelector('button[type="submit"]');
 const submitText = $('#submitText');
 const formStatus = $('#formStatus');
@@ -74,14 +76,22 @@ inquiryForm.addEventListener('submit', async event => {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-      throw new Error(result.message || 'The inquiry service could not accept your request.');
+      const error = new Error(String(result.message || 'The inquiry service could not accept your request.'));
+      // FormSubmit returns HTTP 200 even when the address still needs confirmation.
+      error.activationPending = /activat|confirm.*(email|address|form)|verif.*(email|address)/i.test(error.message);
+      throw error;
     }
-    formStatus.textContent = 'Your inquiry was submitted successfully. We’ll be in touch soon!';
+    formStatus.textContent = 'Your inquiry was accepted. We’ll be in touch soon!';
     inquiryForm.reset();
     submitText.textContent = 'INQUIRY SENT';
   } catch (error) {
-    formStatus.textContent = 'We could not submit your inquiry. Please try again or call (508) 979-8111. Your details have been kept.';
-    submitText.textContent = 'TRY SENDING AGAIN';
+    if (error.activationPending) {
+      formStatus.textContent = 'The school’s email address is awaiting FormSubmit activation. A verification email should be sent to the school’s mailbox. Until the school confirms it, please call (508) 979-8111. Your entered details are kept.';
+      submitText.textContent = 'RESEND INQUIRY';
+    } else {
+      formStatus.textContent = 'The inquiry service could not accept this request. Please try again or call (508) 979-8111. Your details have been kept.';
+      submitText.textContent = 'TRY SENDING AGAIN';
+    }
   } finally {
     sending = false;
     submitButton.disabled = false;
