@@ -1,0 +1,34 @@
+name: Repair Costa's photo assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-costa-photos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify complete original photographs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for photo in 'costa-award-mentorship.jpeg' 'costa-family-mentor.jpeg' 'costa-student-portrait.jpeg' 'costa-student-mentorship.jpeg' 'costa-class-community.jpeg' 'costa-board-break-action.jpeg' 'costa-breakthrough-kick.jpeg' 'costa-training-kick.jpeg' 'costa-kick-test.jpeg' 'costa-coached-kick.jpeg'; do
+            curl -fsSL --retry 3 --max-time 120 "https://sb-3t2t3rkrlfcr.vercel.run/${photo}" -o "assets/${photo}"
+            test "$(wc -c < "assets/${photo}")" -gt 100000
+            file "assets/${photo}" | grep -q 'JPEG image data'
+          done
+      - name: Commit full-size images to GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/costa-*.jpeg
+          git diff --cached --quiet && exit 0
+          git commit -m "Repair truncated Costa's photographs"
+          git push origin HEAD:main
