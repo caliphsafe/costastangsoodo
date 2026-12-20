@@ -1663,3 +1663,17 @@ select:focus-visible,textarea:focus-visible{
 @media (max-width:520px){
   .gallery-grid{grid-template-rows:clamp(220px,62vw,280px) clamp(325px,92vw,440px)}
 }
+
+/* Keep decorative artwork and grid overflow inside the mobile viewport.
+   Clip the root rather than creating a nested horizontal scroll container. */
+.ui-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex-shrink:0;pointer-events:none}
+.program-copy button .ui-arrow{width:24px;height:24px;vertical-align:middle}
+@media(max-width:800px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+  @supports(overflow:clip){html,body{overflow-x:clip}}
+  main,section,footer,.header{max-width:100%;min-width:0}
+  .section,.hero,.statement,.callout,.visit-section,footer{overflow-x:clip}
+  .program-grid,.gallery-grid,.master-layout,.contact-layout,.intro-layout{min-width:0;max-width:100%}
+  .program-grid>*,.gallery-grid>*,.master-layout>*,.contact-layout>*,.intro-layout>*{min-width:0}
+  .dojo-motif{pointer-events:none}
+}
