@@ -1640,3 +1640,26 @@ select:focus-visible,textarea:focus-visible{
 @media (prefers-reduced-motion:reduce) and (max-width:800px) {
   .menu-button .menu-icon span{transition:none!important}
 }
+
+
+/* 2026-12: Photo-first framing. Keep the existing design and preserve the Master
+   and belt-milestone feature photos. Portrait photos must retain faces on mobile. */
+.program-card:first-child .program-image img{object-position:52% 42%}
+.program-card:nth-child(3) .program-image img{object-position:center 15%}
+.gallery-item:nth-child(2) img{object-position:center 18%}
+.gallery-item:nth-child(3) img{object-position:center 20%}
+.gallery-item:nth-child(4) img{object-position:66% center}
+.gallery-item:nth-child(5) img{object-position:62% center}
+.gallery-item:nth-child(6) img{object-position:53% center}
+@media (max-width:800px){
+  /* The second featured gallery image is portrait, so give it its own taller row. */
+  .gallery-grid{
+    grid-template-rows:clamp(225px,54vw,290px) clamp(330px,90vw,460px);
+  }
+  .gallery-item:first-child,.gallery-item:nth-child(2){min-height:0}
+  .gallery-item:nth-child(2) img{object-position:center 18%}
+  .program-card:nth-child(3) .program-image img{object-position:center 11%}
+}
+@media (max-width:520px){
+  .gallery-grid{grid-template-rows:clamp(220px,62vw,280px) clamp(325px,92vw,440px)}
+}
